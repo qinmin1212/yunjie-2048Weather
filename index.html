@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>云阶 · 天气合成</title>
+<meta name="description" content="从水汽到超强台风，22 级天气链合成小游戏。原创整理，玩法参考 2048。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<main class="app">
+    <header class="header">
+        <div class="brand">
+            <h1 class="title">云阶</h1>
+            <p class="subtitle">天气合成 · 国标科普</p>
+        </div>
+        <div class="scores">
+            <div class="score-box" id="scoreBox">
+                <span class="label">分数</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="score-box">
+                <span class="label">最高分</span>
+                <span class="value" id="bestScore">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="meta-row">
+        <span>最强：<b id="best">水汽</b></span>
+        <span class="hint">滑动 / 方向键移动 · 空格撤销</span>
+    </div>
+
+    <div class="toolbar">
+        <button class="btn ghost" id="btnUndo" type="button">↶ 撤销</button>
+        <button class="btn primary" id="btnNew" type="button">新游戏</button>
+    </div>
+
+    <section class="board" id="board" aria-label="游戏棋盘">
+        <div class="grid" id="grid"></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="overlay" id="overlay">
+            <h2 id="ovTitle"></h2>
+            <p id="ovText"></p>
+            <div class="row" id="ovRow"></div>
+        </div>
+    </section>
+
+    <section class="card" id="card" role="button" tabindex="0" aria-label="查看该天气详情">
+        <div class="card-head">
+            <div class="card-emoji" id="cardEmoji">💧</div>
+            <div>
+                <div class="card-title" id="cardTitle">水汽</div>
+                <div class="card-tier" id="cardTier">第 1 级 / 共 22 级</div>
+            </div>
+        </div>
+        <p class="card-text" id="cardText"></p>
+        <div class="card-tip">点击卡片查看完整科普</div>
+    </section>
+
+    <section class="legend-wrap">
+        <div class="legend" id="legend" role="list"></div>
+        <button class="btn ghost wide" id="btnAll" type="button">📖 全部天气卡</button>
+    </section>
+
+    <footer class="footer">
+        <div class="dev">开发者：<b>小豪科1212</b> · 反馈：<a class="mail-link" href="mailto:3895151658@qq.com?subject=%E4%BA%91%E9%98%B6%E5%8F%8D%E9%A6%88">3895151658@qq.com</a></div>
+        <div class="note">个人原创练习项目 · 玩法参考 2048 · 天气分级依据中国气象局通用标准整理<br>等级链为游戏化编排，不等于真实天气演变顺序</div>
+    </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 全部天气卡弹层 -->
+<div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-mask" data-close></div>
+    <div class="sheet-panel">
+        <div class="sheet-bar"></div>
+        <div class="sheet-head">
+            <div class="sheet-title" id="sheetTitle">天气全览 · 22 级</div>
+            <button class="sheet-close" id="sheetClose" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="sheet-list" id="sheetList" role="list"></div>
+    </div>
+</div>
+
+<!-- 详情弹层 -->
+<div class="sheet" id="detail" aria-hidden="true">
+    <div class="sheet-mask" data-close-detail></div>
+    <div id="detailSlot"></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
