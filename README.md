@@ -3,7 +3,8 @@
 > 基于 2048 玩法改造成的气象科普小游戏。从一滴水汽开始，一路合成到超强台风。
 
 **仓库地址**：https://github.com/qinmin1212/yunjie-2048Weather
-**网站**:https://qinmin1212.github.io/yunjie-2048Weather/
+**网站**:
+https://qinmin1212.github.io/yunjie-2048Weather/
 
 ---
 
