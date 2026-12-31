@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>云阶 · 天气合成</title>
 <meta name="description" content="从水汽到超强台风，22 级天气链合成小游戏。原创整理，玩法参考 2048。">
+<meta name="theme-color" content="#9dc2dd">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,8 +18,11 @@
 <main class="app">
     <header class="header">
         <div class="brand">
-            <h1 class="title">云阶</h1>
-            <p class="subtitle">天气合成 · 国标科普</p>
+            <img class="brand-icon" src="icons/icon-96.png" alt="" width="44" height="44">
+            <div>
+                <h1 class="title">云阶</h1>
+                <p class="subtitle">天气合成 · 国标科普</p>
+            </div>
         </div>
         <div class="scores">
             <div class="score-box" id="scoreBox">
@@ -67,6 +74,11 @@
     </section>
 
     <footer class="footer">
+        <div class="footer-actions">
+            <a class="foot-link" href="https://github.com/qinmin1212/yunjie-2048Weather" target="_blank" rel="noopener noreferrer" aria-label="GitHub 开源仓库：github.com/qinmin1212/yunjie-2048Weather">GitHub 开源地址</a>
+            <a class="foot-link" href="https://b23.tv/hcGGs7U" target="_blank" rel="noopener noreferrer" aria-label="B 站：极客豪">B 站 · 极客豪</a>
+            <button class="foot-link donate" id="btnDonate" type="button">☕ 赞赏支持</button>
+        </div>
         <div class="dev">开发者：<b>小豪科1212</b> · 反馈：<a class="mail-link" href="mailto:3895151658@qq.com?subject=%E4%BA%91%E9%98%B6%E5%8F%8D%E9%A6%88">3895151658@qq.com</a></div>
         <div class="note">个人原创练习项目 · 玩法参考 2048 · 天气分级依据中国气象局通用标准整理<br>等级链为游戏化编排，不等于真实天气演变顺序</div>
     </footer>
@@ -91,6 +103,17 @@
 <div class="sheet" id="detail" aria-hidden="true">
     <div class="sheet-mask" data-close-detail></div>
     <div id="detailSlot"></div>
+</div>
+
+<!-- 赞赏弹层 -->
+<div class="reward" id="reward" role="dialog" aria-modal="true" aria-labelledby="rewardTitle" aria-hidden="true">
+    <div class="reward-mask" data-close-reward></div>
+    <div class="reward-panel">
+        <div class="reward-title" id="rewardTitle">赞赏支持</div>
+        <p class="reward-text">如果云阶给你带来了一点乐趣，欢迎扫码请作者喝杯咖啡</p>
+        <img class="reward-img" src="赞赏码.png" alt="小豪的赞赏码" width="600" height="600" loading="lazy">
+        <button class="btn primary reward-close" id="rewardClose" type="button">关闭</button>
+    </div>
 </div>
 
 <script src="game.js"></script>

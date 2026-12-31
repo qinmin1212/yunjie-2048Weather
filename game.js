@@ -184,6 +184,9 @@
             this.detailSlot = document.getElementById('detailSlot');
             this.toastEl   = document.getElementById('toast');
             this.btnUndo   = document.getElementById('btnUndo');
+            this.rewardEl  = document.getElementById('reward');
+            this.btnDonate = document.getElementById('btnDonate');
+            this.btnRewardClose = document.getElementById('rewardClose');
 
             this.grid      = [];
             this.tileEls   = new Map();
@@ -217,6 +220,12 @@
             this.btnUndo.addEventListener('click', () => this.undo());
             this.sheetEl.addEventListener('click', ev => {
                 if (ev.target.hasAttribute('data-close')) this.closeSheet();
+            });
+
+            this.btnDonate.addEventListener('click', () => this.openReward());
+            this.btnRewardClose.addEventListener('click', () => this.closeReward());
+            this.rewardEl.addEventListener('click', ev => {
+                if (ev.target.hasAttribute('data-close-reward')) this.closeReward();
             });
 
             this.cardEl.addEventListener('click', () => this.openDetail(this.cardLevel));
@@ -370,6 +379,21 @@
             this.detailSlot.innerHTML = '';
         }
 
+        /* ---------------- 赞赏 ---------------- */
+        openReward() {
+            this.closeSheet();
+            this.closeDetail();
+            this.rewardEl.classList.add('show');
+            this.rewardEl.setAttribute('aria-hidden', 'false');
+            this.btnRewardClose.focus();
+        }
+        closeReward() {
+            if (!this.rewardEl.classList.contains('show')) return;
+            this.rewardEl.classList.remove('show');
+            this.rewardEl.setAttribute('aria-hidden', 'true');
+            this.btnDonate.focus();
+        }
+
         /* ---------------- 输入 ---------------- */
         bindInput() {
             document.addEventListener('keydown', ev => {
@@ -379,7 +403,8 @@
                 const isFormControl = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
                 if (ev.key === 'Escape') {
-                    if (this.detailEl.classList.contains('show')) this.closeDetail();
+                    if (this.rewardEl.classList.contains('show')) this.closeReward();
+                    else if (this.detailEl.classList.contains('show')) this.closeDetail();
                     else if (this.sheetEl.classList.contains('show')) this.closeSheet();
                     return;
                 }
@@ -830,15 +855,26 @@
             return 'rgb(' + v(0) + ',' + v(1) + ',' + v(2) + ')';
         }
 
+        relativeLuminance(rgb) {
+            const parts = (rgb.match(/\d+/g) || ['0', '0', '0']).slice(0, 3).map(v => {
+                const c = Number(v) / 255;
+                return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2];
+        }
+
         skyFor(level) {
             const n = SKY.length - 1;
             const x = (MAX_LEVEL ? level / MAX_LEVEL : 0) * n;
             const i = Math.min(n - 1, Math.floor(x));
             const f = x - i;
+            const ink = this.mixColor(SKY[i].ink, SKY[i + 1].ink, f);
             return {
                 bg: 'linear-gradient(180deg,' + this.mixColor(SKY[i].top, SKY[i + 1].top, f) + ' 0%,' +
                     this.mixColor(SKY[i].bot, SKY[i + 1].bot, f) + ' 100%)',
-                ink: this.mixColor(SKY[i].ink, SKY[i + 1].ink, f)
+                ink: ink,
+                // 天色越暗，文字墨色越亮；卡片配色必须与墨色同向，否则深字压深底会发糊
+                dark: this.relativeLuminance(ink) > 0.5
             };
         }
 
@@ -862,14 +898,24 @@
             }, 900);
 
             document.body.style.setProperty('--ink', sky.ink);
-            const soft = level >= 4 ? 'rgba(238,246,251,.72)' : '#5f7180';
-            document.body.style.setProperty('--ink-soft', soft);
-            const cardBg = level >= 4 ? 'rgba(16,26,36,.55)' : 'rgba(255,255,255,.7)';
-            document.body.style.setProperty('--card-bg', cardBg);
-            const cardBorder = level >= 4 ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.55)';
-            document.body.style.setProperty('--card-border', cardBorder);
-            const boardBg = level >= 4 ? 'rgba(8,16,24,.45)' : 'rgba(22,40,58,.28)';
-            document.body.style.setProperty('--board-bg', boardBg);
+            const theme = sky.dark
+                ? {
+                    soft: 'rgba(238,246,251,.72)',
+                    cardBg: 'rgba(16,26,36,.55)',
+                    cardBorder: 'rgba(255,255,255,.18)',
+                    boardBg: 'rgba(8,16,24,.45)'
+                }
+                : {
+                    soft: '#4c6070',
+                    cardBg: 'rgba(255,255,255,.82)',
+                    cardBorder: 'rgba(255,255,255,.75)',
+                    boardBg: 'rgba(22,40,58,.3)'
+                };
+            document.body.style.setProperty('--ink-soft', theme.soft);
+            document.body.style.setProperty('--card-bg', theme.cardBg);
+            document.body.style.setProperty('--card-border', theme.cardBorder);
+            document.body.style.setProperty('--board-bg', theme.boardBg);
+            document.body.classList.toggle('sky-dark', sky.dark);
         }
 
         /* ---------------- 遮罩 ---------------- */
